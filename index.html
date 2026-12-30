@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#087f8c">
+  <meta name="description" content="Beach Walk sandals — comfortable styles made for sunny days in Cox's Bazar.">
+  <title>Beach Walk | Walk Into Your Vacation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal: #087f8c; --deep: #123e49; --aqua: #dff3ef; --sand: #f4e6c9;
+      --sun: #ffb45b; --ink: #173c43; --muted: #718184; --cream: #fbf8f1;
+      --serif: "Playfair Display", Georgia, serif; --sans: "DM Sans", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--cream); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    .announcement { padding: 9px 20px; text-align: center; background: var(--deep); color: #e9f8f3; font-size: 10px; letter-spacing: 2px; font-weight: 700; }
+    .site-header { height: 82px; display: flex; align-items: center; justify-content: space-between; padding: 0 7.5%; background: #fffdf8; position: relative; z-index: 5; }
+    .brand { display: flex; gap: 10px; align-items: center; font-size: 21px; line-height: .9; font-weight: 800; letter-spacing: -1px; }
+    .brand-mark { width: 39px; height: 39px; border-radius: 50%; display: grid; place-items: center; background: var(--teal); color: white; font-family: var(--serif); font-size: 14px; letter-spacing: 0; }
+    .brand-light { color: var(--teal); }
+    .brand small { display: block; margin-top: 6px; font-size: 7px; letter-spacing: 2px; color: #819092; font-weight: 700; }
+    .nav-links { display: flex; gap: 34px; font-size: 12px; font-weight: 700; color: #52696c; }
+    .nav-links a:hover, .footer-bottom a:hover { color: var(--teal); }
+    .nav-call { background: var(--teal); color: white; padding: 13px 18px; border-radius: 3px; font-size: 11px; font-weight: 700; }
+    .nav-call span { margin-left: 8px; }
+    .menu-toggle { display: none; border: 0; background: transparent; font-size: 24px; color: var(--ink); }
+    .hero { min-height: 630px; height: min(740px, 76vw); position: relative; display: flex; align-items: center; overflow: hidden; color: white; background: #248b96 url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=88") center 53%/cover no-repeat; }
+    .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,48,57,.78) 0%, rgba(8,48,57,.43) 48%, rgba(8,48,57,.03) 100%), linear-gradient(0deg, rgba(5,36,43,.25), transparent 45%); }
+    .hero-content { position: relative; z-index: 1; margin-left: 12%; max-width: 540px; padding: 70px 0; }
+    .eyebrow { color: var(--teal); font-size: 9px; font-weight: 800; letter-spacing: 2.4px; margin: 0 0 17px; }
+    .eyebrow.light { color: #d4f4e9; }
+    h1, h2 { font-family: var(--serif); font-weight: 700; letter-spacing: -1.7px; }
+    .hero h1 { font-size: clamp(56px, 7vw, 92px); line-height: .99; margin: 0 0 22px; }
+    h1 em, h2 em { color: var(--sun); font-weight: 600; }
+    .hero-copy { max-width: 390px; color: #f0f5ef; line-height: 1.8; font-size: 14px; margin-bottom: 30px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 26px; border: 0; border-radius: 3px; padding: 16px 20px; font-size: 11px; font-weight: 800; cursor: pointer; transition: transform .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); }
+    .button-sun { background: var(--sun); color: #183f45; }
+    .button span { font-size: 18px; line-height: 10px; }
+    .hero-note { margin-top: 32px; font-size: 10px; letter-spacing: 1px; color: #e7f4ed; }
+    .sun-icon { color: var(--sun); font-size: 20px; vertical-align: middle; margin-right: 8px; }
+    .hero-stamp { position: absolute; right: 11%; bottom: 15%; width: 112px; height: 112px; border: 1px solid rgba(255,255,255,.8); border-radius: 50%; display: flex; flex-direction: column; justify-content: center; align-items: center; transform: rotate(10deg); color: white; font-size: 9px; letter-spacing: 2px; }
+    .hero-stamp strong { font-family: var(--serif); font-size: 21px; letter-spacing: 0; }
+    .hero-stamp small { font-size: 8px; }
+    .scroll-cue { position: absolute; bottom: 28px; left: 7.5%; font-size: 8px; letter-spacing: 2px; color: white; }
+    .scroll-cue span { margin-left: 10px; font-size: 14px; }
+    .section-wrap { padding-left: 10%; padding-right: 10%; }
+    .intro { display: flex; align-items: end; justify-content: space-between; gap: 60px; padding-top: 105px; padding-bottom: 90px; }
+    h2 { font-size: clamp(38px, 4.5vw, 58px); line-height: 1.08; margin: 0; }
+    h2 em { color: var(--teal); }
+    .intro-copy { max-width: 340px; color: var(--muted); line-height: 1.9; font-size: 13px; margin: 0 0 5px; }
+    .collection { padding-top: 76px; padding-bottom: 100px; background: #fffdf8; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; margin-bottom: 42px; }
+    .section-heading > p { color: var(--muted); font-size: 12px; line-height: 1.8; margin: 0 0 5px; }
+    .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .product-card { min-width: 0; }
+    .product-image { height: 265px; position: relative; overflow: hidden; background-size: cover; background-position: center; transition: transform .3s; }
+    .product-card:hover .product-image { filter: saturate(1.08); }
+    .image-one { background-image: url("https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=700&q=85"); }
+    .image-two { background-image: url("https://images.unsplash.com/photo-1562273138-f46be4ebdf33?auto=format&fit=crop&w=700&q=85"); }
+    .image-three { background-image: url("https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=700&q=85"); }
+    .image-four { background-image: url("https://images.unsplash.com/photo-1562273138-f46be4ebdf33?auto=format&fit=crop&w=700&q=85"); }
+    .product-tag { position: absolute; top: 13px; left: 13px; background: #fffdf1; color: var(--teal); font-size: 7px; letter-spacing: 1px; font-weight: 800; padding: 8px 9px; }
+    .quick-view { position: absolute; bottom: 13px; right: 13px; width: 34px; height: 34px; border: 0; border-radius: 50%; color: var(--deep); background: white; font-size: 18px; cursor: pointer; }
+    .product-info { display: flex; align-items: start; justify-content: space-between; gap: 8px; padding-top: 17px; }
+    .product-info h3 { font-family: var(--serif); font-size: 16px; margin: 0 0 6px; }
+    .product-info p { font-size: 9px; color: var(--muted); margin: 0; }
+    .product-info > strong { color: var(--teal); font-size: 14px; white-space: nowrap; }
+    .details-link { padding: 13px 0 0; border: 0; background: transparent; color: var(--teal); font-size: 10px; font-weight: 800; cursor: pointer; }
+    .details-link span { margin-left: 7px; }
+    .price-note { margin: 32px 0 0; color: #899596; font-size: 10px; }
+    .why-section { display: grid; grid-template-columns: 1fr 1fr; min-height: 590px; background: var(--deep); color: white; }
+    .why-image { background: url("https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=1200&q=85") center/cover; min-height: 500px; }
+    .why-content { padding: 82px 13% 70px 12%; align-self: center; }
+    .why-content h2 { margin-bottom: 20px; }
+    .why-content h2 em { color: var(--sun); }
+    .why-content > p:not(.eyebrow) { color: #c6d8d6; font-size: 12px; line-height: 1.9; max-width: 400px; }
+    .feature-list { margin-top: 28px; }
+    .feature-list > div { display: flex; gap: 18px; align-items: start; border-top: 1px solid rgba(255,255,255,.15); padding: 15px 0; }
+    .feature-list > div > span { color: var(--sun); font-family: var(--serif); font-size: 15px; }
+    .feature-list p { margin: 0; }
+    .feature-list strong { display: block; font-size: 11px; margin-bottom: 5px; }
+    .feature-list small { color: #b5c9c8; font-size: 10px; }
+    .owner-section { display: grid; grid-template-columns: .85fr 1.15fr; gap: 9%; align-items: center; padding-top: 100px; padding-bottom: 100px; background: #fffdf8; }
+    .owner-photo { position: relative; }
+    .owner-photo img { display: block; width: 100%; height: 470px; object-fit: cover; object-position: center 25%; border-radius: 160px 160px 6px 6px; }
+    .owner-badge { position: absolute; left: 18px; bottom: 18px; background: var(--teal); color: white; padding: 13px 16px; border-radius: 3px; line-height: 1.3; }
+    .owner-badge span { display: block; font-size: 8px; letter-spacing: 2px; font-weight: 800; opacity: .82; }
+    .owner-badge strong { font-family: var(--serif); font-size: 16px; }
+    .owner-content h2 { margin-bottom: 18px; }
+    .owner-bio { color: var(--muted); font-size: 13px; line-height: 1.9; max-width: 480px; margin: 0 0 20px; }
+    .owner-quote { margin: 0 0 24px; padding: 4px 0 4px 16px; border-left: 2px solid var(--sun); font-family: var(--serif); font-style: italic; font-size: 16px; line-height: 1.5; color: var(--deep); max-width: 440px; }
+    .owner-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; margin: 0 0 22px; padding: 20px 0 0; border-top: 1px solid #e3ece8; }
+    .owner-facts dt { font-size: 9px; letter-spacing: 1.5px; font-weight: 800; color: var(--teal); margin-bottom: 4px; }
+    .owner-facts dd { margin: 0; font-size: 12px; font-weight: 600; color: var(--ink); }
+    .owner-facts a { color: var(--teal); }
+    .owner-note { color: #899596; font-size: 10px; margin: 0; }
+    .order-section { display: grid; grid-template-columns: .9fr 1.1fr; gap: 12%; padding-top: 110px; padding-bottom: 110px; align-items: center; }
+    .order-copy > p:not(.eyebrow) { max-width: 360px; color: var(--muted); line-height: 1.9; font-size: 12px; margin: 23px 0; }
+    .phone-link { display: block; color: var(--teal); font-family: var(--serif); font-size: 29px; font-weight: 700; }
+    .phone-link span { font-family: var(--sans); font-size: 19px; margin-right: 8px; }
+    .call-hint { display: block; color: #899596; font-size: 9px; margin: 9px 0; }
+    .order-form { background: white; padding: 35px; box-shadow: 0 15px 50px rgba(31,67,69,.08); }
+    .order-form h3 { font-family: var(--serif); font-size: 25px; margin: 0 0 7px; }
+    .form-subtitle { color: #8b9999; font-size: 10px; margin: 0 0 24px; }
+    .order-form label { display: block; margin: 15px 0 7px; color: #456064; font-size: 10px; font-weight: 800; }
+    .order-form label span { color: #9ba7a5; font-weight: 400; }
+    .order-form input, .order-form select, .order-form textarea { width: 100%; border: 1px solid #dce6e2; background: #fcfdfa; padding: 12px; border-radius: 2px; outline: none; color: var(--ink); font-size: 11px; }
+    .order-form input:focus, .order-form select:focus, .order-form textarea:focus { border-color: var(--teal); }
+    .order-form textarea { resize: vertical; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .button-teal { background: var(--teal); color: white; }
+    .submit-button { width: 100%; margin-top: 20px; }
+    .form-feedback { min-height: 14px; font-size: 10px; line-height: 1.6; color: var(--teal); margin: 10px 0 0; }
+    .button-outline { border: 1px solid var(--teal); color: var(--teal); background: transparent; }
+    .call-form-button { width: 100%; margin-top: 5px; }
+    .site-footer { background: #0e333c; color: white; padding: 40px 10% 22px; }
+    .footer-brand { display: inline-flex; }
+    .footer-brand .brand-light { color: #8ed4c7; }
+    .footer-brand small { color: #9ab5b3; }
+    .site-footer > p { font-family: var(--serif); color: #d3e6df; font-style: italic; font-size: 18px; margin: 18px 0 36px 50px; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid rgba(255,255,255,.16); padding-top: 19px; color: #a8c0be; font-size: 9px; }
+    .modal { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; padding: 20px; z-index: 20; }
+    .modal.is-open { display: flex; }
+    .modal-backdrop { position: absolute; inset: 0; background: rgba(5,30,35,.72); }
+    .modal-card { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; max-width: 720px; width: 100%; background: var(--cream); }
+    .modal-photo { min-height: 360px; background-size: cover; background-position: center; }
+    .modal-details { padding: 48px 35px; align-self: center; }
+    .modal-details h2 { font-size: 34px; margin-bottom: 10px; }
+    .modal-price { color: var(--teal); font-size: 18px; }
+    .modal-details > p:not(.eyebrow) { color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .modal-sizes { font-weight: 700; color: var(--ink) !important; }
+    .modal-close { position: absolute; top: 10px; right: 13px; z-index: 2; border: 0; background: transparent; color: var(--ink); font-size: 29px; cursor: pointer; }
+    @media (max-width: 900px) {
+      .site-header { padding: 0 5%; }
+      .nav-links { gap: 17px; }
+      .section-wrap { padding-left: 6%; padding-right: 6%; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); gap: 30px 18px; }
+      .product-image { height: 300px; }
+      .why-content { padding: 60px 8%; }
+      .owner-section { gap: 5%; }
+      .owner-photo img { height: 400px; }
+      .order-section { gap: 6%; }
+    }
+    @media (max-width: 650px) {
+      .announcement { font-size: 8px; letter-spacing: 1.3px; }
+      .site-header { height: 70px; }
+      .menu-toggle { display: block; margin-left: auto; margin-right: 15px; }
+      .nav-links { display: none; position: absolute; top: 70px; left: 0; right: 0; padding: 18px 7%; background: white; flex-direction: column; gap: 18px; box-shadow: 0 12px 18px rgba(0,0,0,.08); }
+      .nav-links.is-open { display: flex; }
+      .nav-call { padding: 11px 12px; font-size: 9px; }
+      .hero { min-height: 600px; height: 78vh; background-position: 58% center; }
+      .hero-content { margin-left: 7%; margin-right: 7%; }
+      .hero h1 { font-size: 58px; }
+      .hero-copy { max-width: 300px; font-size: 12px; }
+      .hero-stamp { right: 7%; bottom: 10%; width: 82px; height: 82px; font-size: 7px; }
+      .hero-stamp strong { font-size: 16px; }
+      .intro { display: block; padding-top: 75px; padding-bottom: 65px; }
+      .intro-copy { margin-top: 22px; }
+      .section-heading { display: block; }
+      .section-heading > p { margin-top: 18px; }
+      .collection { padding-top: 65px; padding-bottom: 70px; }
+      .product-grid { gap: 27px 12px; }
+      .product-image { height: 205px; }
+      .product-info { display: block; }
+      .product-info > strong { display: block; margin-top: 8px; }
+      .product-info h3 { font-size: 14px; }
+      .product-info p { font-size: 8px; }
+      .product-tag { font-size: 6px; padding: 7px; left: 8px; top: 8px; }
+      .why-section { grid-template-columns: 1fr; }
+      .why-image { min-height: 300px; }
+      .why-content { padding: 58px 8%; }
+      .owner-section { grid-template-columns: 1fr; gap: 36px; padding-top: 70px; padding-bottom: 70px; }
+      .owner-photo { max-width: 340px; margin: 0 auto; }
+      .owner-photo img { height: 360px; border-radius: 120px 120px 6px 6px; }
+      .order-section { grid-template-columns: 1fr; gap: 38px; padding-top: 75px; padding-bottom: 75px; }
+      .order-form { padding: 25px 20px; }
+      .footer-bottom { flex-wrap: wrap; }
+      .modal-card { grid-template-columns: 1fr; max-width: 420px; max-height: 90vh; overflow: auto; }
+      .modal-photo { min-height: 220px; }
+      .modal-details { padding: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">SUN, SAND &amp; COMFORT · MADE FOR YOUR BEACH DAYS</div>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Beach Walk home">
+      <span class="brand-mark">BW</span>
+      <span>beach<span class="brand-light">walk</span><small>COX'S BAZAR</small></span>
+    </a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#collection">Collection</a>
+      <a href="#about">Why Beach Walk</a>
+      <a href="#owner">Meet the Owner</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-call" href="tel:0123456789">Call to order <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow light">YOUR COX'S BAZAR BEACH COMPANION</p>
+        <h1>Walk into<br><em>your vacation.</em></h1>
+        <p class="hero-copy">Easygoing sandals for salty air, warm sand and every little adventure by the sea.</p>
+        <a class="button button-sun" href="#collection">Explore the collection <span>→</span></a>
+        <div class="hero-note"><span class="sun-icon">☼</span> Made for sunny days</div>
+      </div>
+      <div class="hero-stamp"><span>BEACH</span><strong>MODE</strong><small>ON</small></div>
+      <a class="scroll-cue" href="#collection">SCROLL TO EXPLORE <span>↓</span></a>
+    </section>
+
+    <section class="intro section-wrap">
+      <div>
+        <p class="eyebrow">A LITTLE MORE BEACH, A LOT MORE COMFORT</p>
+        <h2>Every step feels<br><em>like a getaway.</em></h2>
+      </div>
+      <p class="intro-copy">From a slow stroll along the shore to exploring the town, find a pair that keeps your holiday feeling light.</p>
+    </section>
+
+    <section class="collection section-wrap" id="collection">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE BEACH WALK EDIT</p><h2>Find your <em>pair.</em></h2></div>
+        <p>Simple styles. Everyday comfort.<br>Ready for the coast.</p>
+      </div>
+      <div class="product-grid" id="productGrid">
+        <article class="product-card" data-product="Coast Flip-Flops" data-price="450" data-sizes="38, 39, 40, 41, 42, 43" data-description="Lightweight everyday flip-flops for relaxed beach walks and sunny afternoons.">
+          <div class="product-image image-one"><span class="product-tag">BESTSELLER</span><button class="quick-view" type="button" aria-label="View Coast Flip-Flops details">↗</button></div>
+          <div class="product-info"><div><h3>Coast Flip-Flops</h3><p>Lightweight · Easy comfort</p></div><strong>৳450</strong></div>
+          <button class="details-link" type="button">View details <span>→</span></button>
+        </article>
+        <article class="product-card" data-product="Tide Comfort Slides" data-price="550" data-sizes="39, 40, 41, 42, 43, 44" data-description="Cushioned slide sandals with a clean look for beach days and casual outings.">
+          <div class="product-image image-two"><span class="product-tag">EVERYDAY PICK</span><button class="quick-view" type="button" aria-label="View Tide Comfort Slides details">↗</button></div>
+          <div class="product-info"><div><h3>Tide Comfort Slides</h3><p>Soft feel · Easy slip-on</p></div><strong>৳550</strong></div>
+          <button class="details-link" type="button">View details <span>→</span></button>
+        </article>
+        <article class="product-card" data-product="Dune Strap Sandals" data-price="650" data-sizes="39, 40, 41, 42, 43" data-description="A versatile strapped sandal with a relaxed holiday look and a comfortable fit.">
+          <div class="product-image image-three"><span class="product-tag">COASTAL CLASSIC</span><button class="quick-view" type="button" aria-label="View Dune Strap Sandals details">↗</button></div>
+          <div class="product-info"><div><h3>Dune Strap Sandals</h3><p>Classic style · Secure fit</p></div><strong>৳650</strong></div>
+          <button class="details-link" type="button">View details <span>→</span></button>
+        </article>
+        <article class="product-card" data-product="Sunset Summer Sandals" data-price="500" data-sizes="36, 37, 38, 39, 40, 41" data-description="A bright, easy-to-wear summer sandal made for holiday outfits and casual days.">
+          <div class="product-image image-four"><span class="product-tag">SUMMER FAVOURITE</span><button class="quick-view" type="button" aria-label="View Sunset Summer Sandals details">↗</button></div>
+          <div class="product-info"><div><h3>Sunset Summer Sandals</h3><p>Relaxed fit · Summer ready</p></div><strong>৳500</strong></div>
+          <button class="details-link" type="button">View details <span>→</span></button>
+        </article>
+      </div>
+      <p class="price-note">Product photos and prices shown are demo content. Replace them with your actual products before publishing.</p>
+    </section>
+
+    <section class="why-section" id="about">
+      <div class="why-image" role="img" aria-label="Sunny tropical beach with turquoise water"></div>
+      <div class="why-content">
+        <p class="eyebrow light">THE BEACH WALK FEELING</p>
+        <h2>Less fuss.<br><em>More ocean.</em></h2>
+        <p>Holiday time is for making memories, not worrying about your footwear. Pick a pair that feels right and enjoy the day.</p>
+        <div class="feature-list">
+          <div><span>01</span><p><strong>Comfort first</strong><small>Easygoing styles for everyday wear.</small></p></div>
+          <div><span>02</span><p><strong>Beach-day ready</strong><small>Made for casual sunny-day plans.</small></p></div>
+          <div><span>03</span><p><strong>Friendly prices</strong><small>Good-looking pairs at simple prices.</small></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="owner-section section-wrap" id="owner">
+      <div class="owner-photo">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=85" alt="Portrait of Tanvir Hasan, founder and owner of Beach Walk" loading="lazy">
+        <div class="owner-badge"><span>OWNER</span><strong>Since 2018</strong></div>
+      </div>
+      <div class="owner-content">
+        <p class="eyebrow">MEET THE OWNER</p>
+        <h2>Hello, I'm <em>Tanvir.</em></h2>
+        <p class="owner-bio">Beach Walk started with a simple idea: a beach holiday should feel light from the very first step. I grew up a short walk from Cox's Bazar beach, and after eight years of helping visitors find their perfect pair, I still love matching people with sandals that feel like a day by the sea.</p>
+        <blockquote class="owner-quote">"A good pair of sandals should feel like the beach: light, easy and a little bit joyful."</blockquote>
+        <dl class="owner-facts">
+          <div><dt>ROLE</dt><dd>Founder &amp; Owner</dd></div>
+          <div><dt>EXPERIENCE</dt><dd>8+ years in footwear</dd></div>
+          <div><dt>BASED IN</dt><dd>Kolatoli, Cox's Bazar</dd></div>
+          <div><dt>EMAIL</dt><dd><a href="mailto:tanvir@beachwalk.example">tanvir@beachwalk.example</a></dd></div>
+        </dl>
+        <p class="owner-note">Demo profile — replace the photo and details with the real owner's information before publishing.</p>
+      </div>
+    </section>
+
+    <section class="order-section section-wrap" id="contact">
+      <div class="order-copy">
+        <p class="eyebrow">YOUR NEXT STEP STARTS HERE</p>
+        <h2>Pick a pair.<br><em>Make a call.</em></h2>
+        <p>Have a style in mind? Choose your sandal and size, then call us to check availability and place your order.</p>
+        <a class="phone-link" href="tel:0123456789"><span>☎</span> 0123456789</a>
+        <small class="call-hint">Tap the number to call from your phone.</small>
+      </div>
+      <form class="order-form" id="orderForm">
+        <h3>Quick product enquiry</h3>
+        <p class="form-subtitle">This form does not save or send your information.</p>
+        <label for="customerName">Your name <span>(optional)</span></label>
+        <input id="customerName" name="customerName" type="text" placeholder="Enter your name" autocomplete="name">
+        <label for="productSelect">Choose a sandal</label>
+        <select id="productSelect" name="product" required>
+          <option value="">Select a product</option>
+          <option>Coast Flip-Flops</option>
+          <option>Tide Comfort Slides</option>
+          <option>Dune Strap Sandals</option>
+          <option>Sunset Summer Sandals</option>
+        </select>
+        <div class="form-row">
+          <div><label for="sizeSelect">Size</label><select id="sizeSelect" required><option value="">Select size</option></select></div>
+          <div><label for="quantity">Quantity</label><input id="quantity" type="number" min="1" max="20" value="1" required></div>
+        </div>
+        <label for="message">Anything else? <span>(optional)</span></label>
+        <textarea id="message" rows="3" placeholder="Colour preference or question..."></textarea>
+        <button class="button button-teal submit-button" type="submit">Review selection <span>→</span></button>
+        <p class="form-feedback" id="formFeedback" aria-live="polite"></p>
+        <a class="button button-outline call-form-button" href="tel:0123456789">Call to order <span>↗</span></a>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#home"><span class="brand-mark">BW</span><span>beach<span class="brand-light">walk</span><small>COX'S BAZAR</small></span></a>
+    <p>Take the scenic route.</p>
+    <div class="footer-bottom"><span>© <span id="year"></span> Beach Walk. All rights reserved.</span><a href="tel:0123456789">Call: 0123456789</a><a href="#home">Back to top ↑</a></div>
+  </footer>
+
+  <div class="modal" id="productModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <button class="modal-close" type="button" aria-label="Close details" data-close-modal>×</button>
+      <div class="modal-photo" id="modalPhoto"></div>
+      <div class="modal-details"><p class="eyebrow">BEACH WALK COLLECTION</p><h2 id="modalTitle">Product name</h2><strong class="modal-price" id="modalPrice"></strong><p id="modalDescription"></p><p class="modal-sizes" id="modalSizes"></p><a class="button button-teal" href="tel:0123456789">Call to order <span>↗</span></a></div>
+    </div>
+  </div>
+
+  <script>
+    const PHONE_NUMBER = "0123456789";
+
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    const modal = document.getElementById("productModal");
+    const modalPhoto = document.getElementById("modalPhoto");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalPrice = document.getElementById("modalPrice");
+    const modalDescription = document.getElementById("modalDescription");
+    const modalSizes = document.getElementById("modalSizes");
+
+    function openProductDetails(card) {
+      modalTitle.textContent = card.dataset.product;
+      modalPrice.textContent = `৳${card.dataset.price}`;
+      modalDescription.textContent = card.dataset.description;
+      modalSizes.textContent = `Available sizes: ${card.dataset.sizes}`;
+      const imageClass = [...card.querySelector(".product-image").classList]
+        .find(className => className.startsWith("image-"));
+      modalPhoto.className = `modal-photo ${imageClass}`;
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll(".product-card").forEach(card => {
+      card.querySelectorAll(".details-link, .quick-view").forEach(button => {
+        button.addEventListener("click", () => openProductDetails(card));
+      });
+    });
+
+    modal.querySelectorAll("[data-close-modal]").forEach(element => {
+      element.addEventListener("click", closeModal);
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && modal.classList.contains("is-open")) closeModal();
+    });
+
+    const productSelect = document.getElementById("productSelect");
+    const sizeSelect = document.getElementById("sizeSelect");
+    const productCards = [...document.querySelectorAll(".product-card")];
+
+    function updateSizes() {
+      const selectedCard = productCards.find(card => card.dataset.product === productSelect.value);
+      sizeSelect.innerHTML = '<option value="">Select size</option>';
+      if (!selectedCard) return;
+      selectedCard.dataset.sizes.split(", ").forEach(size => {
+        const option = document.createElement("option");
+        option.value = size;
+        option.textContent = size;
+        sizeSelect.appendChild(option);
+      });
+    }
+    productSelect.addEventListener("change", updateSizes);
+
+    document.getElementById("orderForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const name = document.getElementById("customerName").value.trim();
+      const product = productSelect.value;
+      const size = sizeSelect.value;
+      const quantity = document.getElementById("quantity").value;
+      const message = document.getElementById("message").value.trim();
+      const feedback = document.getElementById("formFeedback");
+
+      if (!product || !size || !quantity || Number(quantity) < 1) {
+        feedback.textContent = "Please choose a sandal, size and valid quantity.";
+        return;
+      }
+
+      const selectedCard = productCards.find(card => card.dataset.product === product);
+      const summary = [
+        "Your selection (not saved):",
+        name ? `Name: ${name}` : null,
+        `Product: ${product}`,
+        `Price: ৳${selectedCard.dataset.price}`,
+        `Size: ${size}`,
+        `Quantity: ${quantity}`,
+        message ? `Note: ${message}` : null,
+        "Call 0123456789 to check availability and order."
+      ].filter(Boolean).join(" · ");
+
+      feedback.textContent = summary;
+      feedback.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.querySelectorAll('a[href^="tel:"]').forEach(link => {
+      link.href = `tel:${PHONE_NUMBER}`;
+    });
+  </script>
+</body>
+</html>
