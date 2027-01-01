@@ -102,6 +102,18 @@
     .owner-facts dd { margin: 0; font-size: 12px; font-weight: 600; color: var(--ink); }
     .owner-facts a { color: var(--teal); }
     .owner-note { color: #899596; font-size: 10px; margin: 0; }
+    .reviews-section { padding-top: 100px; padding-bottom: 100px; }
+    .review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .review-card { display: flex; flex-direction: column; background: #fffdf8; border: 1px solid #e9efe9; border-top: 3px solid var(--teal); border-radius: 4px; padding: 28px 26px 24px; box-shadow: 0 12px 34px rgba(31,67,69,.06); }
+    .review-stars { color: var(--sun); font-size: 14px; letter-spacing: 2px; margin-bottom: 16px; }
+    .review-card blockquote { margin: 0 0 24px; color: var(--ink); font-family: var(--serif); font-size: 16px; line-height: 1.55; flex-grow: 1; }
+    .review-person { display: flex; align-items: center; gap: 12px; padding-top: 18px; border-top: 1px solid #e6eeea; }
+    .review-avatar { width: 38px; height: 38px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--teal); color: white; font-family: var(--serif); font-size: 13px; font-weight: 700; }
+    .review-card:nth-child(2) .review-avatar { background: var(--sun); color: #183f45; }
+    .review-card:nth-child(3) .review-avatar { background: var(--deep); }
+    .review-person strong { display: block; font-size: 11px; color: var(--ink); margin-bottom: 3px; }
+    .review-person small { font-size: 9px; color: var(--muted); letter-spacing: .3px; }
+    .reviews-note { margin: 26px 0 0; color: #899596; font-size: 10px; }
     .order-section { display: grid; grid-template-columns: .9fr 1.1fr; gap: 12%; padding-top: 110px; padding-bottom: 110px; align-items: center; }
     .order-copy > p:not(.eyebrow) { max-width: 360px; color: var(--muted); line-height: 1.9; font-size: 12px; margin: 23px 0; }
     .phone-link { display: block; color: var(--teal); font-family: var(--serif); font-size: 29px; font-weight: 700; }
@@ -147,6 +159,9 @@
       .why-content { padding: 60px 8%; }
       .owner-section { gap: 5%; }
       .owner-photo img { height: 400px; }
+      .reviews-section { padding-top: 80px; padding-bottom: 80px; }
+      .review-grid { grid-template-columns: repeat(2, 1fr); }
+      .review-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
       .order-section { gap: 6%; }
     }
     @media (max-width: 650px) {
@@ -180,6 +195,9 @@
       .owner-section { grid-template-columns: 1fr; gap: 36px; padding-top: 70px; padding-bottom: 70px; }
       .owner-photo { max-width: 340px; margin: 0 auto; }
       .owner-photo img { height: 360px; border-radius: 120px 120px 6px 6px; }
+      .reviews-section { padding-top: 65px; padding-bottom: 70px; }
+      .review-grid { grid-template-columns: 1fr; }
+      .review-card:last-child:nth-child(odd) { grid-column: auto; }
       .order-section { grid-template-columns: 1fr; gap: 38px; padding-top: 75px; padding-bottom: 75px; }
       .order-form { padding: 25px 20px; }
       .footer-bottom { flex-wrap: wrap; }
@@ -203,6 +221,7 @@
       <a href="#collection">Collection</a>
       <a href="#about">Why Beach Walk</a>
       <a href="#owner">Meet the Owner</a>
+      <a href="#reviews">Reviews</a>
       <a href="#contact">Contact</a>
     </nav>
     <a class="nav-call" href="tel:0123456789">Call to order <span>↗</span></a>
@@ -292,6 +311,31 @@
         </dl>
         <p class="owner-note">Demo profile — replace the photo and details with the real owner's information before publishing.</p>
       </div>
+    </section>
+
+    <section class="reviews-section section-wrap" id="reviews">
+      <div class="section-heading">
+        <div><p class="eyebrow">SANDAL STORIES</p><h2>Loved by <em>beach-goers.</em></h2></div>
+        <p>A few kind words from people<br>who took a pair for a walk.</p>
+      </div>
+      <div class="review-grid">
+        <article class="review-card">
+          <div class="review-stars" aria-label="Rated 5 out of 5">★★★★★</div>
+          <blockquote>"Wore the Coast Flip-Flops from the hotel to the beach and back — light as a breeze, and my feet never complained once."</blockquote>
+          <div class="review-person"><span class="review-avatar" aria-hidden="true">SA</span><div><strong>Sadia Afrin</strong><small>Dhaka · Coast Flip-Flops</small></div></div>
+        </article>
+        <article class="review-card">
+          <div class="review-stars" aria-label="Rated 5 out of 5">★★★★★</div>
+          <blockquote>"The Tide Comfort Slides are my go-to for morning walks by the sea. Soft underfoot and easy to slip on."</blockquote>
+          <div class="review-person"><span class="review-avatar" aria-hidden="true">RH</span><div><strong>Rakib Hossain</strong><small>Chattogram · Tide Comfort Slides</small></div></div>
+        </article>
+        <article class="review-card">
+          <div class="review-stars" aria-label="Rated 4 out of 5">★★★★☆</div>
+          <blockquote>"Picked up the Sunset Summer Sandals for a family trip. Bright, comfy and they went with everything I packed."</blockquote>
+          <div class="review-person"><span class="review-avatar" aria-hidden="true">NJ</span><div><strong>Nusrat Jamil</strong><small>Sylhet · Sunset Summer Sandals</small></div></div>
+        </article>
+      </div>
+      <p class="reviews-note">Reviews shown are demo content. Replace them with real customer feedback before publishing.</p>
     </section>
 
     <section class="order-section section-wrap" id="contact">
